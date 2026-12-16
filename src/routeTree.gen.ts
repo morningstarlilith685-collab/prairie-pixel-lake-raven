@@ -11,10 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChapterRouteImport } from './routes/chapter'
+import { Route as FullRouteImport } from './routes/full'
 import { Route as HooksRouteImport } from './routes/hooks'
 import { Route as RoadRouteImport } from './routes/road'
 import { Route as ScenesRouteImport } from './routes/scenes'
 import { Route as TrapRouteImport } from './routes/trap'
+import { Route as TrialsRouteImport } from './routes/trials'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const ChapterRoute = ChapterRouteImport.update({
   id: '/chapter',
   path: '/chapter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FullRoute = FullRouteImport.update({
+  id: '/full',
+  path: '/full',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HooksRoute = HooksRouteImport.update({
@@ -46,47 +53,85 @@ const TrapRoute = TrapRouteImport.update({
   path: '/trap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrialsRoute = TrialsRouteImport.update({
+  id: '/trials',
+  path: '/trials',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/chapter': typeof ChapterRoute
+  '/full': typeof FullRoute
   '/hooks': typeof HooksRoute
   '/road': typeof RoadRoute
   '/scenes': typeof ScenesRoute
   '/trap': typeof TrapRoute
+  '/trials': typeof TrialsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/chapter': typeof ChapterRoute
+  '/full': typeof FullRoute
   '/hooks': typeof HooksRoute
   '/road': typeof RoadRoute
   '/scenes': typeof ScenesRoute
   '/trap': typeof TrapRoute
+  '/trials': typeof TrialsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/chapter': typeof ChapterRoute
+  '/full': typeof FullRoute
   '/hooks': typeof HooksRoute
   '/road': typeof RoadRoute
   '/scenes': typeof ScenesRoute
   '/trap': typeof TrapRoute
+  '/trials': typeof TrialsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/chapter' | '/hooks' | '/road' | '/scenes' | '/trap'
+  fullPaths:
+    | '/'
+    | '/chapter'
+    | '/full'
+    | '/hooks'
+    | '/road'
+    | '/scenes'
+    | '/trap'
+    | '/trials'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/chapter' | '/hooks' | '/road' | '/scenes' | '/trap'
-  id: '__root__' | '/' | '/chapter' | '/hooks' | '/road' | '/scenes' | '/trap'
+  to:
+    | '/'
+    | '/chapter'
+    | '/full'
+    | '/hooks'
+    | '/road'
+    | '/scenes'
+    | '/trap'
+    | '/trials'
+  id:
+    | '__root__'
+    | '/'
+    | '/chapter'
+    | '/full'
+    | '/hooks'
+    | '/road'
+    | '/scenes'
+    | '/trap'
+    | '/trials'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChapterRoute: typeof ChapterRoute
+  FullRoute: typeof FullRoute
   HooksRoute: typeof HooksRoute
   RoadRoute: typeof RoadRoute
   ScenesRoute: typeof ScenesRoute
   TrapRoute: typeof TrapRoute
+  TrialsRoute: typeof TrialsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -103,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/chapter'
       fullPath: '/chapter'
       preLoaderRoute: typeof ChapterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/full': {
+      id: '/full'
+      path: '/full'
+      fullPath: '/full'
+      preLoaderRoute: typeof FullRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hooks': {
@@ -133,16 +185,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trials': {
+      id: '/trials'
+      path: '/trials'
+      fullPath: '/trials'
+      preLoaderRoute: typeof TrialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChapterRoute: ChapterRoute,
+  FullRoute: FullRoute,
   HooksRoute: HooksRoute,
   RoadRoute: RoadRoute,
   ScenesRoute: ScenesRoute,
   TrapRoute: TrapRoute,
+  TrialsRoute: TrialsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,6 +1,7 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { q as require_react, x as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/road-stSrreGU.js
+import { t as FullGate } from "./paywall-Cz-2gpBx.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/road-C3mP8_-Y.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var line = (who, text, kind = "") => ({
@@ -29,6 +30,18 @@ var ART = {
 	painting: {
 		src: "/art/road/painting.jpg",
 		alt: "A child seen from behind, standing inside a darkened painting."
+	},
+	hall: {
+		src: "/art/scene-hall.jpg",
+		alt: "A candlelit manor hall, gilt frames turned toward the dark."
+	},
+	page: {
+		src: "/art/scene-page.jpg",
+		alt: "An open book in a window seat, a rose and wet paint at the edge."
+	},
+	brush: {
+		src: "/art/scene-brush.jpg",
+		alt: "A fine brush, a locket, and a red rose beside a cracked journal."
 	}
 };
 var SPOTS = [
@@ -75,6 +88,7 @@ var choose = (label, text, next, needs) => ({
 var NODES = {
 	entry: {
 		art: "road",
+		film: "/videos/scene-road.mp4",
 		title: "The Coat on the Chair",
 		loc: "Chapter I · Scene 05",
 		quote: "The road is a lie.",
@@ -152,6 +166,7 @@ var NODES = {
 	},
 	woman: {
 		art: "witch",
+		film: "/videos/scene3-question.mp4",
 		title: "A Voice in the Gallery",
 		loc: "Beyond the Painting",
 		quote: "Not everything that runs is innocent.",
@@ -345,7 +360,8 @@ var NODES = {
 	},
 	end_rose: {
 		type: "end",
-		art: "gallery",
+		art: "brush",
+		film: "/videos/scene3-paint.mp4",
 		title: "The Rose’s Mark",
 		loc: "Chapter I · The False Road",
 		quote: "A button without a coat.",
@@ -361,6 +377,291 @@ var NODES = {
 			narr("A faint voice speaks from a painting you have not opened."),
 			line("UNKNOWN VOICE", "Papa... papa..."),
 			narr("The rose leaves a stain in the shape of a keyhole.", "special")
+		]
+	},
+	w_meet: {
+		art: "witch",
+		film: "/videos/buried.mp4",
+		title: "The Gallery",
+		loc: "Scene 3 · The Witch",
+		quote: "Some art should stay buried.",
+		lines: [
+			narr("A long gallery of unfinished canvases. Candlelight. The air smells of wet oil and old roses."),
+			narr("The witch stands in the far doorway, hooded, one pale finger at her lips. A wet brush hangs from her other hand. She does not move until you do."),
+			line("THE WITCH", "Some art should stay buried. Some memories should never be seen. Yet here you are… looking."),
+			narr("She steps forward once. The canvases lean toward her.", "special")
+		],
+		choices: [
+			choose("Trust", "Meet her eyes. Do not step back.", "w_trust"),
+			choose("Run", "Turn toward the opposite corridor.", "w_run"),
+			choose("Hide", "Slip behind a leaning canvas.", "w_hide"),
+			choose("Look Closer", "Go to the painting of the girl, not to her.", "w_look"),
+			choose("Question", "Ask what happens when the paint dries.", "w_question"),
+			choose("Paint", "Reach for the brush.", "w_paint"),
+			choose("Stay", "Remain. Do not reach, run, or speak.", "w_stay"),
+			choose("Let Go", "Lower your hands. Let the stroke finish.", "w_letgo")
+		]
+	},
+	w_trust: {
+		type: "end",
+		art: "witch",
+		film: "/videos/scene3-trust.mp4",
+		title: "A Soft Canvas",
+		loc: "Scene 3 · Trust",
+		quote: "Then we begin.",
+		effect: {
+			trust: 1,
+			flag: "witchTrust",
+			clue: "Trust made the witch offer the girl’s current stage. Later attempts to save her will be harder.",
+			echo: "You met the witch’s eyes and did not step back."
+		},
+		lines: [
+			narr("You meet her eyes and do not step back."),
+			line("THE WITCH", "Good. Trust is a kind of canvas. Soft. Easy to paint on."),
+			narr("She lifts the brush toward the nearest painting — the girl, mid-page, book open."),
+			line("THE WITCH", "Would you like to see what she is reading now? Time moves differently once the paint dries."),
+			narr("She offers her free hand, palm up. Then, almost kindly: “Then we begin.”", "special")
+		]
+	},
+	w_run: {
+		type: "end",
+		art: "hall",
+		film: "/videos/scene3-run.mp4",
+		title: "The Patient Manor",
+		loc: "Scene 3 · Run",
+		quote: "The paintings are not.",
+		effect: {
+			flag: "ran",
+			fray: 1,
+			clue: "You ran. The witch did not chase. The father’s awareness will find you first.",
+			echo: "You turned down the opposite corridor."
+		},
+		lines: [
+			narr("You turn and move quickly toward the opposite corridor. She does not chase."),
+			line("THE WITCH", "The manor is patient. The paintings are not."),
+			narr("Behind you, several canvases begin to whisper in the girl’s voice.", "special"),
+			line("THE WITCH", "The manor will keep you until you are ready to look.")
+		]
+	},
+	w_hide: {
+		type: "end",
+		art: "hall",
+		film: "/videos/scene3-hide.mp4",
+		title: "Where the Paint Looks",
+		loc: "Scene 3 · Hide",
+		quote: "It already knows your shape.",
+		effect: {
+			flag: "hid",
+			item: "Rose petal",
+			clue: "Hiding taught the paint your shape. A wet rose petal marks where she stood.",
+			echo: "You hid, and the rose mark arrived early."
+		},
+		lines: [
+			narr("You slip behind a large leaning canvas and hold your breath. A brush is set down."),
+			line("THE WITCH", "Hiding only teaches the paint where to look. It already knows your shape."),
+			narr("When you emerge she is gone. A single wet rose petal rests on the floor.", "special"),
+			line("THE WITCH", "The manor will keep you until you are ready to look.")
+		]
+	},
+	w_look: {
+		type: "end",
+		art: "page",
+		film: "/videos/scene3-look.mp4",
+		title: "Past the Frame",
+		loc: "Scene 3 · Look Closer",
+		quote: "The Journal is unfinished. So are you.",
+		effect: {
+			flag: "readJournal",
+			item: "Unfinished journal",
+			clue: "The journal’s last line: Once painted, you live. You grow. You feel. Then…",
+			echo: "You looked at the girl instead of the witch."
+		},
+		lines: [
+			narr("You step toward the painting of the girl. Her eyes track you. Her lips move, silent."),
+			line("THE WITCH", "Closer. Yes. Most people stop at the frame."),
+			narr("On the table the unfinished journal lies open: Once painted, you live. You grow. You feel. Then…", "special"),
+			line("THE WITCH", "The Journal is unfinished. So are you.")
+		]
+	},
+	w_question: {
+		type: "end",
+		art: "witch",
+		film: "/videos/scene3-question.mp4",
+		title: "When the Paint Dries",
+		loc: "Scene 3 · Question",
+		quote: "The road is a lie.",
+		effect: {
+			trust: 1,
+			flag: "askedDrying",
+			clue: "She told the order: they live, they learn, they feed, they grow, then the road — and the road is a lie.",
+			echo: "You asked what happens when the paint dries."
+		},
+		lines: [
+			line("YOU", "What happens when the paint dries?"),
+			narr("For the first time she smiles — small, private."),
+			line("THE WITCH", "They live. They learn the rules of the canvas. They feed the chickens. They grow. Then the road appears… and the road is a lie."),
+			line("THE WITCH", "Would you like to hold it? Or would you rather I finish what I started?"),
+			narr("She lifts the brush. “The Journal is unfinished. So are you.”", "special")
+		]
+	},
+	w_paint: {
+		type: "end",
+		art: "brush",
+		film: "/videos/scene3-paint.mp4",
+		title: "The Brush Remembers",
+		loc: "Scene 3 · Paint",
+		quote: "Now the brush knows your hand.",
+		effect: {
+			flag: "holdsBrush",
+			item: "The witch’s brush",
+			fray: 1,
+			clue: "The brush is yours. One true stroke may rewrite a stage. A lie will rewrite you.",
+			echo: "You took the brush from her hand."
+		},
+		lines: [
+			narr("You reach for the brush. She lets you take it. The wood is warm."),
+			line("THE WITCH", "Careful. The brush remembers every hand that holds it. Paint one true thing and the canvas may let you rewrite a stage. Paint a lie and it rewrites you."),
+			narr("The girl inside the painting turns her head fully toward you.", "special"),
+			line("THE WITCH", "Now the brush knows your hand.")
+		]
+	},
+	w_stay: {
+		type: "end",
+		art: "gallery",
+		film: "/videos/scene3-stay.mp4",
+		title: "Room Enough",
+		loc: "Scene 3 · Stay",
+		quote: "Then we begin.",
+		effect: {
+			trust: 2,
+			flag: "stayedWithWitch",
+			clue: "An empty canvas was offered. The sequence can be delayed if you remain.",
+			echo: "You stayed after you understood there would be a price."
+		},
+		lines: [
+			narr("You remain where you are. You do not reach, run, or speak. She studies you."),
+			line("THE WITCH", "Most leave. A few stay. Fewer still choose to remain after they understand the price."),
+			narr("She steps aside. A second, empty canvas leans against the wall.", "special"),
+			line("THE WITCH", "There is room, if you wish it. Living. Growing. Never leaving. Then we begin.")
+		]
+	},
+	w_letgo: {
+		type: "end",
+		art: "witch",
+		film: "/videos/buried.mp4",
+		title: "The Kindest Stroke",
+		loc: "Scene 3 · Let Go",
+		quote: "Some masterpieces are never meant to be seen again.",
+		effect: {
+			flag: "letGo",
+			fray: 1,
+			clue: "Letting go hurried the sequence toward disappearing. The locket’s hold is weaker.",
+			echo: "You lowered your hands and let her finish the stroke."
+		},
+		lines: [
+			narr("You lower your hands. Your shoulders drop."),
+			line("THE WITCH", "Yes. Sometimes the kindest stroke is the one that finishes the painting."),
+			narr("She raises the brush. Somewhere deeper in the manor, very faint: “Papa…”", "special"),
+			line("THE WITCH", "Some masterpieces are never meant to be seen again.")
+		]
+	},
+	b_meet: {
+		art: "father",
+		film: "/videos/maris.mp4",
+		title: "Before the Brush",
+		loc: "Her name",
+		quote: "I had a name before the veil.",
+		lines: [
+			narr("Before the doorway, there was a studio. A child’s coat on a chair. Roses, and cold metal, and a woman who had not yet painted her own face away."),
+			narr("She sets the brush down. For a moment her hands are only a woman’s hands."),
+			line("THE WITCH", "You want the part I buried. Ask. I will not offer it twice."),
+			narr("The canvases lean in, the way children lean when a name is about to be said aloud.", "special")
+		],
+		choices: [
+			choose("The coat", "Ask who the boy on the road was.", "b_coat"),
+			choose("The name", "Ask what she was called.", "b_name"),
+			choose("The girl", "Ask why Lila is never finished.", "b_girl"),
+			choose("Leave it buried", "Do not ask. Let the paint keep it.", "b_bury")
+		]
+	},
+	b_coat: {
+		type: "end",
+		art: "road",
+		film: "/videos/maris-son.mp4",
+		title: "Jonah",
+		loc: "Before the brush · The coat",
+		quote: "A door would mean she had missed him.",
+		effect: {
+			flag: "marisSon",
+			item: "Rose button",
+			clue: "The boy is her son, Jonah. She painted the road so he would still be coming home, and would not paint the door.",
+			echo: "You asked about the coat on the chair."
+		},
+		lines: [
+			narr("The coat belonged to her son. His name was Jonah. He did not come home, and the house began to forget the shape of him before the week was out."),
+			line("THE WITCH", "I did not steal him. I refused to let the house finish forgetting."),
+			narr("She painted him running. The road never ends because she could not bear the door. A door would mean he had arrived, and she had not been there."),
+			narr("The rose button was hers. She sewed the mark after. He still says she told him never to lose it.", "special"),
+			line("THE WITCH", "The stitch at his heel is the last touch I almost laid down. He runs because I stopped.")
+		]
+	},
+	b_name: {
+		type: "end",
+		art: "witch",
+		film: "/videos/maris-name.mp4",
+		title: "Maris",
+		loc: "Before the brush · The name",
+		quote: "Names are how a painting lets you back out.",
+		effect: {
+			flag: "marisName",
+			clue: "Her name is Maris. She was Elias’s wife. She painted her face out of his memory so he would search for Lila and not for her.",
+			echo: "You asked for the name under the veil."
+		},
+		lines: [
+			narr("She scrapes the canvas with a knife. Under the veil is an ordinary woman in an ordinary dress. The signature has been scratched out and written again in the wet."),
+			line("THE WITCH", "Maris. Don’t say it where the frames can hear."),
+			narr("She was Elias’s wife, and Lila’s mother, and Jonah’s. She painted her own face over so the house would take the portrait instead of her."),
+			narr("What walked out of that sitting was the part that decides which of the world is worth keeping.", "special"),
+			line("THE WITCH", "He does not know me. I took my face out of him. If he looked for Maris, he would try to save the painter, and every child I kept would come undone.")
+		]
+	},
+	b_girl: {
+		type: "end",
+		art: "gallery",
+		film: "/videos/maris-girl.mp4",
+		title: "The Stroke She Will Not Lay",
+		loc: "Before the brush · Lila",
+		quote: "Only one of them is kind.",
+		effect: {
+			flag: "marisUnfinished",
+			clue: "Lila is unfinished on purpose. Maris will not lay the last touch. The call of “Papa” is how she knows the paint has not won.",
+			echo: "You asked why the girl is never finished."
+		},
+		lines: [
+			narr("Lila came after the road was already a lie. Maris painted her at a moment of attention — a book, a page — so she would stay a daughter and not a memory."),
+			line("THE WITCH", "Finished is the only death this house believes in."),
+			narr("She holds the brush a finger’s width from the canvas. The girl reaches. The stroke is not laid down."),
+			line("THE WITCH", "I am her mother. I am also the reason she cannot leave the page. Both of those are love. Only one of them is kind."),
+			narr("Somewhere in the paint, very faint, the girl says the name of the one who can still hear her from outside.", "special")
+		]
+	},
+	b_bury: {
+		type: "end",
+		art: "hall",
+		film: "/videos/buried.mp4",
+		title: "Left Under the Paint",
+		loc: "Before the brush · Buried",
+		quote: "Then we still have a little time.",
+		effect: {
+			flag: "nameLeftBuried",
+			clue: "You did not ask. She was a woman in the studio before she was the witch. The coat on the chair was a child’s.",
+			echo: "You let the name stay under the paint."
+		},
+		lines: [
+			narr("You do not ask. She looks almost grateful, which is worse than anger."),
+			line("THE WITCH", "Then we still have a little time."),
+			narr("She lifts one finger to her lips. The studio is only a gallery again. The coat remains on the chair, and no one says who wore it.", "special"),
+			line("THE WITCH", "Some art should stay buried. You understood that faster than he did.")
 		]
 	}
 };
@@ -674,20 +975,40 @@ function FalseRoad() {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "mt-8 flex flex-col items-start gap-3",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setPlaying(true),
-								className: "inline-flex h-12 items-center rounded-card bg-gold px-6 font-semibold text-bg",
-								children: save.moves ? "Continue the story" : "Enter the painting"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setDrawer("video"),
-								className: "inline-flex h-12 items-center rounded-card border border-gold px-6 text-gold",
-								children: "Watch cinematic intro · 15 sec"
-							})]
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setPlaying(true),
+									className: "inline-flex h-12 items-center rounded-card bg-gold px-6 font-semibold text-bg",
+									children: save.moves ? "Continue the story" : "Enter the painting"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										setPlaying(true);
+										if (!save.node.startsWith("w_")) go("w_meet");
+									},
+									className: "inline-flex h-12 items-center rounded-card border border-line px-6 text-fg",
+									children: save.node.startsWith("w_") ? "Continue Scene 3 · The Witch" : "Scene 3 · The Witch"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										setPlaying(true);
+										if (!save.node.startsWith("b_")) go("b_meet");
+									},
+									className: "inline-flex h-12 items-center rounded-card border border-line px-6 text-fg",
+									children: save.node.startsWith("b_") ? "Continue · Her name" : "Her name · Before the brush"
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/trap",
+							className: "mt-6 inline-block text-sm text-muted underline-offset-4 hover:underline",
+							children: "Or be the girl in the painting"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "mt-6 max-w-xl text-sm text-muted",
+							className: "mt-4 max-w-xl text-sm text-muted",
 							children: "Choices change evidence, dialogue, and the chapter’s final moment. Nothing here finishes the story."
 						})
 					]
@@ -731,7 +1052,7 @@ function FalseRoad() {
 							})]
 						}),
 						!inspectMode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("blockquote", {
-							className: "absolute right-8 bottom-8 left-8 max-w-xl text-2xl text-fg italic sm:text-4xl",
+							className: "pointer-events-none absolute right-8 bottom-8 left-8 max-w-xl text-2xl text-fg italic sm:text-4xl",
 							children: [
 								"“",
 								node.quote,
@@ -824,17 +1145,25 @@ function FalseRoad() {
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 											className: "text-xs tracking-widest text-gold uppercase",
-											children: "Chapter I · To be continued"
+											children: save.node.startsWith("w_") ? "Scene 3 · The echo settles" : save.node.startsWith("b_") ? "Before the brush · This is what she kept" : "Chapter I · To be continued"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 											className: "mx-auto mt-3 max-w-md text-muted",
-											children: "The figure, the second child, and the boy’s fate stay unresolved. What you noticed is kept."
+											children: save.node.startsWith("w_") ? "She does not ask twice. The choice is kept in the ledger, and the gallery is still open." : save.node.startsWith("b_") ? "One answer is not the whole woman. The ledger keeps it. You can ask her something else." : "The figure, the second child, and the boy’s fate stay unresolved. What you noticed is kept."
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "mt-5 flex flex-wrap justify-center gap-3",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 												type: "button",
 												onClick: () => {
+													if (save.node.startsWith("b_")) {
+														go("b_meet");
+														return;
+													}
+													if (save.node.startsWith("w_")) {
+														go("w_meet");
+														return;
+													}
 													if (window.confirm("Replay from the opening? This replaces your saved chapter progress.")) {
 														setSave(initialSave());
 														setPlaying(true);
@@ -842,7 +1171,7 @@ function FalseRoad() {
 													}
 												},
 												className: "h-12 rounded-card bg-gold px-5 font-semibold text-bg",
-												children: "Replay the chapter"
+												children: save.node.startsWith("b_") ? "Ask her something else" : save.node.startsWith("w_") ? "Replay the encounter" : "Replay the chapter"
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 												type: "button",
 												onClick: () => setDrawer("ledger"),
@@ -872,7 +1201,7 @@ function FalseRoad() {
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
 					role: "dialog",
 					"aria-modal": "true",
-					"aria-label": drawer === "ledger" ? "Absence Ledger" : drawer === "talk" ? "Speak to the boy" : "Cinematic intro",
+					"aria-label": drawer === "ledger" ? "Absence Ledger" : "Speak to the boy",
 					className: "h-full w-full overflow-y-auto bg-surface p-6 sm:max-w-md",
 					onClick: (event) => event.stopPropagation(),
 					children: [
@@ -880,7 +1209,7 @@ function FalseRoad() {
 							className: "flex items-center justify-between",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs tracking-widest text-gold uppercase",
-								children: drawer === "video" ? "Unwritten · Cinematic intro" : "Unwritten"
+								children: "Unwritten"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setDrawer(null),
@@ -889,24 +1218,6 @@ function FalseRoad() {
 								children: "Close"
 							})]
 						}),
-						drawer === "video" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "font-display mt-4 text-4xl text-gold",
-								children: "The False Road"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
-								controls: true,
-								playsInline: true,
-								autoPlay: true,
-								poster: "/art/road/cover.jpg",
-								className: "mt-4 max-h-[70dvh] w-full bg-black",
-								src: "/videos/false-road.mp4"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mt-3 text-sm text-muted",
-								children: "A fifteen-second sequence made from the original poster. Ambient tone. No ending is revealed."
-							})
-						] }),
 						drawer === "ledger" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 								className: "font-display mt-4 text-4xl",
@@ -1030,6 +1341,8 @@ function FalseRoad() {
 		]
 	});
 }
-var SplitComponent = FalseRoad;
+var SplitComponent = function RoadPage() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FullGate, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FalseRoad, {}) });
+};
 //#endregion
 export { SplitComponent as component };

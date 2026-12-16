@@ -2,8 +2,8 @@ import { i as __toESM, n as __exportAll } from "../_runtime.mjs";
 import { _ as createFileRoute, b as useRouter, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, q as require_react, v as createRootRoute, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-WUCN5GBo.js
-var router_WUCN5GBo_exports = /* @__PURE__ */ __exportAll({ getRouter: () => getRouter });
+//#region node_modules/.nitro/vite/services/ssr/assets/router-CQ47B_Bk.js
+var router_CQ47B_Bk_exports = /* @__PURE__ */ __exportAll({ getRouter: () => getRouter });
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var FALLBACK_MESSAGE = "An unexpected error occurred. Try reloading the page.";
@@ -331,9 +331,9 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var styles_default = "/assets/styles-Dx5w3Byx.css";
+var styles_default = "/assets/styles-C6dXc_2k.css";
 var APP_NAME = "Unwritten: The Painting Trap";
-var Route$2 = createRootRoute({
+var Route$8 = createRootRoute({
 	head: () => ({
 		meta: [
 			{ charSet: "utf-8" },
@@ -385,29 +385,107 @@ var Route$2 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter$1 = () => import("./routes-BVJKGFHA.mjs");
-var Route$1 = createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter$1, "component") });
-var $$splitComponentImporter = () => import("./road-stSrreGU.mjs");
-var Route = createFileRoute("/road")({
-	component: lazyRouteComponent($$splitComponentImporter, "component"),
+var $$splitComponentImporter$7 = () => import("./routes-Buow6LyF.mjs");
+var Route$7 = createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter$7, "component") });
+var $$splitComponentImporter$6 = () => import("./chapter-MC83BVTG.mjs");
+var Route$6 = createFileRoute("/chapter")({
+	component: lazyRouteComponent($$splitComponentImporter$6, "component"),
+	head: () => ({ meta: [{ title: "Unwritten — The Night She Got Out" }, {
+		name: "description",
+		content: "A free gothic horror chapter. A witch who loved him first, a meal he does not remember, and a door that might open. The full game is $5."
+	}] })
+});
+var $$splitComponentImporter$5 = () => import("./full--zKtaG0_.mjs");
+var Route$5 = createFileRoute("/full")({
+	component: lazyRouteComponent($$splitComponentImporter$5, "component"),
+	head: () => ({ meta: [{ title: "Unwritten — Full game, $5" }, {
+		name: "description",
+		content: "The free chapter is one night. The rest of Unwritten: The Painting Trap is $5.00."
+	}] })
+});
+var $$splitComponentImporter$4 = () => import("./hooks-BMOX2NtO.mjs");
+var Route$4 = createFileRoute("/hooks")({
+	component: lazyRouteComponent($$splitComponentImporter$4, "component"),
+	head: () => ({ meta: [{ title: "Unwritten — Five Hooks" }, {
+		name: "description",
+		content: "Full game. Five supernatural episodes. A girl, a boy, a garden, and a father who must not paint her young again."
+	}] })
+});
+var $$splitComponentImporter$3 = () => import("./road-C3mP8_-Y.mjs");
+var Route$3 = createFileRoute("/road")({
+	component: lazyRouteComponent($$splitComponentImporter$3, "component"),
 	head: () => ({ meta: [{ title: "Unwritten — The False Road" }, {
 		name: "description",
-		content: "A playable chapter of Unwritten. A boy, a road that lies, and a painting that remembers what you look at."
+		content: "Full game. A boy, a road that lies, and a painting that remembers what you look at."
+	}] })
+});
+var $$splitComponentImporter$2 = () => import("./scenes-k6KestnF.mjs");
+var Route$2 = createFileRoute("/scenes")({
+	component: lazyRouteComponent($$splitComponentImporter$2, "component"),
+	head: () => ({ meta: [{ title: "Unwritten — Six Scenes" }, {
+		name: "description",
+		content: "Six interactive horror scenes in the full game. The girl, the boy, and two children the house has not named."
+	}] })
+});
+var $$splitComponentImporter$1 = () => import("./trap-bZprRr3X.mjs");
+var Route$1 = createFileRoute("/trap")({
+	component: lazyRouteComponent($$splitComponentImporter$1, "component"),
+	head: () => ({ meta: [{ title: "Unwritten — The Painting Trap" }, {
+		name: "description",
+		content: "Full game. You are the girl in the painting. A witch, a father on the stairs, and five endings."
+	}] })
+});
+var $$splitComponentImporter = () => import("./trials-Bba9Sno3.mjs");
+var Route = createFileRoute("/trials")({
+	component: lazyRouteComponent($$splitComponentImporter, "component"),
+	head: () => ({ meta: [{ title: "Unwritten — Six Trials" }, {
+		name: "description",
+		content: "Full game. The girl escaped. Six rooms stand between her and the door."
 	}] })
 });
 var rootRouteChildren = {
-	IndexRoute: Route$1.update({
+	IndexRoute: Route$7.update({
 		id: "/",
 		path: "/",
-		getParentRoute: () => Route$2
+		getParentRoute: () => Route$8
 	}),
-	RoadRoute: Route.update({
+	ChapterRoute: Route$6.update({
+		id: "/chapter",
+		path: "/chapter",
+		getParentRoute: () => Route$8
+	}),
+	FullRoute: Route$5.update({
+		id: "/full",
+		path: "/full",
+		getParentRoute: () => Route$8
+	}),
+	HooksRoute: Route$4.update({
+		id: "/hooks",
+		path: "/hooks",
+		getParentRoute: () => Route$8
+	}),
+	RoadRoute: Route$3.update({
 		id: "/road",
 		path: "/road",
-		getParentRoute: () => Route$2
+		getParentRoute: () => Route$8
+	}),
+	ScenesRoute: Route$2.update({
+		id: "/scenes",
+		path: "/scenes",
+		getParentRoute: () => Route$8
+	}),
+	TrapRoute: Route$1.update({
+		id: "/trap",
+		path: "/trap",
+		getParentRoute: () => Route$8
+	}),
+	TrialsRoute: Route.update({
+		id: "/trials",
+		path: "/trials",
+		getParentRoute: () => Route$8
 	})
 };
-var routeTree = Route$2._addFileChildren(rootRouteChildren)._addFileTypes();
+var routeTree = Route$8._addFileChildren(rootRouteChildren)._addFileTypes();
 function getRouter() {
 	return createRouter({
 		routeTree,
@@ -416,4 +494,4 @@ function getRouter() {
 	});
 }
 //#endregion
-export { getRouter, router_WUCN5GBo_exports as t };
+export { getRouter, router_CQ47B_Bk_exports as t };

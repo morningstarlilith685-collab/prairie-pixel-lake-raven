@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Unwritten: The Painting Trap",
+      "hasCanvas": false,
+      "bodyTextLen": 541,
+      "bodyTextHash": "1eee26cc1da399ad6fb9bb3034aea1e1d6682f2589bde45d18cb69f3a9a96ee2",
+      "bodyTextPrefix": "A GOTHIC NOVEL SOUND OFF Unwritten The Painting Trap TRAILER Wil",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/built-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Unwritten: The Painting Trap",
+      "hasCanvas": false,
+      "bodyTextLen": 541,
+      "bodyTextHash": "1eee26cc1da399ad6fb9bb3034aea1e1d6682f2589bde45d18cb69f3a9a96ee2",
+      "bodyTextPrefix": "A GOTHIC NOVEL SOUND OFF Unwritten The Painting Trap TRAILER Wil",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/built-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/built-preview.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

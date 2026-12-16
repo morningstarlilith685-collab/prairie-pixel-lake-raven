@@ -1,7 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { q as require_react, x as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { n as Paywall, r as useUnlocked } from "./paywall-Cz-2gpBx.mjs";
 import { a as List, c as BookOpen, i as Music, o as ChevronRight, r as RotateCcw, s as ChevronLeft, t as VolumeX } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-BVJKGFHA.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-Buow6LyF.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var book = {
@@ -30,14 +31,18 @@ var chapters = [
 			after: 0,
 			image: "/art/poster-search.jpg",
 			alt: "A father searching a candlelit gallery while a painting of a girl watches.",
-			title: "The search",
+			title: "The candle was already lit",
+			kind: "scare",
+			clue: "He has not been in this house tonight, and the candle is burning. Someone set it for the minute he would arrive.",
 			video: "/videos/search.mp4",
 			spoken: true
 		}, {
 			after: 2,
 			image: "/art/scene-hall.jpg",
 			alt: "A candlelit manor hall with gilt frames turned to the wall and rain on the window.",
-			title: "The hall",
+			title: "One frame is turned back",
+			kind: "clue",
+			clue: "Every canvas faces the wall except the girl with the book. She was uncovered on purpose.",
 			video: "/videos/trailer.mp4"
 		}]
 	},
@@ -56,20 +61,36 @@ var chapters = [
 			"Under the frame, in a hand that was not his, someone had written a single word.",
 			"Reading."
 		],
-		scenes: [{
-			after: 1,
-			image: "/art/poster-taking.jpg",
-			alt: "A veiled woman reaching toward a girl as a painted garden waits on the easel.",
-			title: "The taking",
-			video: "/videos/taking.mp4",
-			spoken: true
-		}, {
-			after: 2,
-			image: "/art/scene-page.jpg",
-			alt: "An open book on a window seat, the room dissolving into wet gold paint and a garden.",
-			title: "The page",
-			video: "/videos/scene-page.mp4"
-		}]
+		scenes: [
+			{
+				after: 1,
+				image: "/art/poster-taking.jpg",
+				alt: "A veiled woman reaching toward a girl as a painted garden waits on the easel.",
+				title: "The room changed authors",
+				kind: "mystery",
+				clue: "She was not dragged out. The room became a painting while she was still reading, and she went with it.",
+				video: "/videos/taking.mp4",
+				spoken: true
+			},
+			{
+				after: 2,
+				image: "/art/scene-page.jpg",
+				alt: "An open book on a window seat, the room dissolving into wet gold paint and a garden.",
+				title: "The page that was not there",
+				kind: "clue",
+				clue: "The margin smells of linseed and roses. The picture of her was painted after she sat down, not before.",
+				video: "/videos/scene-page.mp4"
+			},
+			{
+				after: 4,
+				image: "/art/poster-buried.jpg",
+				alt: "A girl pressing her hand against the inside of her own painting.",
+				title: "Inside the varnish",
+				kind: "scare",
+				clue: "She can see his lamp. He cannot see her hand. You have thirty seconds on her side of the paint.",
+				play: "inside"
+			}
+		]
 	},
 	{
 		id: "feeding-the-chickens",
@@ -84,6 +105,41 @@ var chapters = [
 			"A subject taken at a moment of attention remains attentive. Reading holds. A task holds. Feed them something small and ordinary and they will go on living, because living is what the paint was taught to do.",
 			"He read it twice. Then he looked again at his daughter, who smiled at a hen and did not see him. She lived. She learned. The yard never quite cast the right shadow, and the sky had the too-perfect blue of a color mixed by someone who had not stood under it.",
 			"On the last written page, a rose had been pressed flat. Its petals were still red. When he lifted it, a thread of paint came away on his thumb, and the girl in the frame glanced toward the edge of her world as if she had heard a door."
+		],
+		scenes: [
+			{
+				after: 0,
+				image: "/art/victims.jpg",
+				alt: "Three painted children: a reader, a girl among chickens, a boy on a road.",
+				title: "The hands do not match",
+				kind: "mystery",
+				clue: "The girl in the yard is taller, and her hands are full of grain. The reader’s hands were ink. They are not the same child."
+			},
+			{
+				after: 3,
+				image: "/art/items.jpg",
+				alt: "A cracked journal, a rose, a locket, and a brush.",
+				title: "Attention is the lock",
+				kind: "clue",
+				clue: "The journal is not a confession. It is a method. A child taken while paying attention will go on living inside the task."
+			},
+			{
+				after: 5,
+				image: "/art/mood.jpg",
+				alt: "A dark room and a rose that should have been dry.",
+				title: "The rose is still wet",
+				kind: "scare",
+				clue: "The pressed rose bleeds fresh paint. When he lifts it, the girl in the frame hears the door."
+			},
+			{
+				after: 1,
+				image: "/art/victims.jpg",
+				alt: "A girl in a yard whose face is practicing someone else's smile.",
+				title: "The wrong years",
+				kind: "mystery",
+				clue: "She has grown more than the days he was searching. Thirty seconds to decide if that girl is Lila.",
+				play: "wrong"
+			}
 		]
 	},
 	{
@@ -101,20 +157,37 @@ var chapters = [
 			"“She is still calling. That is how you know she has not finished living.” The witch looked at his stained hands with something like professional courtesy. “You may see her as she is now. You may even walk as far as the frame allows. But once I paint a person, they become part of the canvas. They live. They grow. They feel. Then the last touch is laid down, and the feeling has somewhere permanent to go.”",
 			"She offered him the corridor. She did not offer him his daughter. When he passed her, he smelled roses and cold metal, and he understood that she had not forced the door. She had invited the world, and the world, being vain, had stepped through."
 		],
-		scenes: [{
-			after: 0,
-			image: "/art/scene-witch.jpg",
-			alt: "A veiled woman in candlelight, one finger at her lips, a cracked gilt frame behind her.",
-			title: "The invitation",
-			video: "/videos/scene-witch.mp4"
-		}, {
-			after: 4,
-			image: "/art/poster-witch.jpg",
-			alt: "The witch close, a finger at her lips, while a small voice calls papa.",
-			title: "Papa",
-			video: "/videos/witch.mp4",
-			spoken: true
-		}]
+		scenes: [
+			{
+				after: 0,
+				image: "/art/poster-buried.jpg",
+				alt: "A girl inside a gilt frame reaches toward wet paint while a witch waits in the doorway.",
+				title: "Some art should stay buried",
+				kind: "scare",
+				clue: "She was already in the room. She stepped aside so he would look at the painting first, and call that a discovery.",
+				video: "/videos/buried.mp4",
+				spoken: true
+			},
+			{
+				after: 2,
+				image: "/art/scene-witch.jpg",
+				alt: "A veiled woman in candlelight, one finger at her lips, a cracked gilt frame behind her.",
+				title: "She does not lock the door",
+				kind: "mystery",
+				clue: "The witch does not force anyone through. She invites. The world is vain enough to step in.",
+				video: "/videos/scene-witch.mp4"
+			},
+			{
+				after: 4,
+				image: "/art/poster-witch.jpg",
+				alt: "The witch close, a finger at her lips, while a small voice calls papa.",
+				title: "A finished painting does not call",
+				kind: "clue",
+				clue: "Lila is still saying Papa. That is the proof she is not finished. Finished is the only death this house believes in.",
+				video: "/videos/witch.mp4",
+				spoken: true
+			}
+		]
 	},
 	{
 		id: "growing",
@@ -129,6 +202,32 @@ var chapters = [
 			"He closed his fist around it until the metal hurt. In the painting she took a step toward a path that bent back into itself. The witch’s rose, or another like it, grew at the turning. Each petal was a small red door.",
 			"“Papa,” she said, and this time he heard the fear in it. Not of him. Of the distance. Of the way her voice had to travel through varnish to reach the only person who might still be real.",
 			"Elias set the locket against the frame. The glass of the locket fogged, though the room was not warm. Somewhere behind him, a brush moved in a jar of turpentine, keeping time."
+		],
+		scenes: [
+			{
+				after: 0,
+				image: "/art/faces.jpg",
+				alt: "A child's face moving from wonder toward fear.",
+				title: "A season he did not live",
+				kind: "scare",
+				clue: "She has aged inside the frame. The ribbon was retied by her own hands, in a season Elias was never allowed to watch."
+			},
+			{
+				after: 2,
+				image: "/art/papa.jpg",
+				alt: "A small locket left where a father would have to look down to find it.",
+				title: "For Papa, when he looks up",
+				kind: "clue",
+				clue: "Lila wrote the note knowing he would not look up in time. The locket was hung for the search, not for the rescue."
+			},
+			{
+				after: 3,
+				image: "/art/landscape.jpg",
+				alt: "A moonlit path that bends back toward its own beginning.",
+				title: "The path bends back",
+				kind: "mystery",
+				clue: "The garden path turns into itself. The rose at the bend is not a flower. Each petal is a small red door."
+			}
 		]
 	},
 	{
@@ -149,8 +248,17 @@ var chapters = [
 			after: 0,
 			image: "/art/scene-road.jpg",
 			alt: "A moonlit road that loops back on itself, with a seam of unraveling paint and rose petals.",
-			title: "The road",
+			title: "The puddle repeats",
+			kind: "clue",
+			clue: "The puddle he has already passed is the puddle still ahead of him. The road is a sentence that refuses to end.",
 			video: "/videos/scene-road.mp4"
+		}, {
+			after: 1,
+			image: "/art/trap.jpg",
+			alt: "A cracked painted eye, as if the canvas were watching the boy run.",
+			title: "Not a shadow. A seam.",
+			kind: "scare",
+			clue: "The dark at his heel is the Stitch. It does not kill. It convinces the child he was always pigment, and pigment does not get to go home."
 		}]
 	},
 	{
@@ -172,8 +280,17 @@ var chapters = [
 			after: 1,
 			image: "/art/scene-brush.jpg",
 			alt: "Paint-stained hands holding a wet crimson brush above a canvas, with a locket, rose, and journal.",
-			title: "The brush",
+			title: "The paint will obey. It will not be loyal.",
+			kind: "mystery",
+			clue: "One stroke can open a gap. One stroke too many puts Elias inside the picture, and the house will call that a completion.",
 			video: "/videos/scene-brush.mp4"
+		}, {
+			after: 5,
+			image: "/art/items.jpg",
+			alt: "The brush laid across the unfinished journal.",
+			title: "Break it, and she goes unheard",
+			kind: "clue",
+			clue: "If he snaps the brush, nothing new is kept, and what is already kept remains. He would be refusing the only language Lila can still hear."
 		}]
 	},
 	{
@@ -191,6 +308,33 @@ var chapters = [
 			"He could paint a door. He could paint himself beside her and call the cage a reunion. He could drag the bristles through the Stitch until the seam opened and something — not all of her, never all — spilled back into the cold room. Or he could set the brush down and let the picture finish, which was the cleanest cruelty of all.",
 			"Lila lifted her hand. The fingers were already more outline than flesh. “Papa,” she said. “Don’t look away this time.”",
 			"He did not."
+		],
+		scenes: [
+			{
+				after: 1,
+				image: "/art/trap.jpg",
+				alt: "The canvas watching while a seam finds the hem of a dress.",
+				title: "The Stitch has found her hem",
+				kind: "scare",
+				clue: "It started at the boy’s heel. It has crossed the gallery. It is in the hem of Lila’s dress."
+			},
+			{
+				after: 3,
+				image: "/art/scene-page.jpg",
+				alt: "A page that will not turn.",
+				title: "She did it right",
+				kind: "clue",
+				clue: "She fed the chickens. She kept reading. The page still will not turn, because someone else is holding the pen."
+			},
+			{
+				after: 6,
+				image: "/art/poster-witch.jpg",
+				alt: "The witch waiting while a girl reaches out of a thinning painting.",
+				title: "Don’t look away",
+				kind: "mystery",
+				clue: "The witch has already won several versions of this evening. Lila’s last request is the one Elias failed the day she was taken.",
+				play: "never"
+			}
 		]
 	},
 	{
@@ -209,15 +353,383 @@ var chapters = [
 			"Not all masterpieces are meant to be seen. Some are meant to be left with the brush still wet, so the person inside them can go on living in the pause."
 		],
 		scenes: [{
+			after: 1,
+			image: "/art/landscape.jpg",
+			alt: "A moonlit road where more than one ending is still walking.",
+			title: "The house kept all three",
+			kind: "mystery",
+			clue: "Rescue, refusal, and the unfinished sentence are all still in the manor. The house will not say which one happened."
+		}, {
 			after: 4,
 			image: "/art/poster-voice.jpg",
 			alt: "A close view of the locket, the brush, and the line that the voice never leaves.",
-			title: "The voice",
+			title: "The answer does not open the frame",
+			kind: "clue",
+			clue: "He answers every time she says Papa. The answer does not free her. It only stops the page from being declared finished.",
 			video: "/videos/voice.mp4",
 			spoken: true
 		}]
 	}
 ];
+var page = "/art/scene-page.jpg";
+var buried = "/art/poster-buried.jpg";
+var father = "/art/road/father.jpg";
+var victims = "/art/victims.jpg";
+var witch = "/art/scene-witch.jpg";
+var trap = "/art/trap.jpg";
+var DREAD = {
+	inside: {
+		id: "inside",
+		title: "Inside the Varnish",
+		start: "see",
+		sealed: "sealed",
+		beats: {
+			see: {
+				art: page,
+				alt: "Lila inside the painting, the page still turning.",
+				lines: [{ text: "You are on the window seat. The book is too large. Papa is on the other side of the paint with a lamp." }, { text: "He is close enough to touch. The varnish is the only distance." }],
+				choices: [
+					{
+						label: "Reach",
+						text: "Press your hand through from the inside.",
+						to: "hand"
+					},
+					{
+						label: "Call",
+						text: "Say Papa.",
+						to: "call"
+					},
+					{
+						label: "Stay still",
+						text: "Do what the painting expects.",
+						to: "still"
+					}
+				]
+			},
+			hand: {
+				art: buried,
+				alt: "A hand pressed against the inside of wet paint.",
+				lines: [{ text: "Your fingers bulge the paint. He looks straight at the frame." }, {
+					who: "YOU",
+					text: "He sees a girl reading. He does not see the hand."
+				}],
+				choices: [{
+					label: "Hold",
+					text: "Keep your hand there until it hurts.",
+					to: "never"
+				}, {
+					label: "The yard",
+					text: "Look where his lamp is turning.",
+					to: "wrong"
+				}]
+			},
+			call: {
+				art: father,
+				alt: "A father with a lamp who does not turn.",
+				lines: [{ text: "The word hits the varnish and comes back smaller." }, { text: "He pauses, the way a man pauses for a memory, and then he walks toward the yard." }],
+				choices: [{
+					label: "Louder",
+					text: "Spend the name again.",
+					to: "never"
+				}, {
+					label: "Follow the lamp",
+					text: "See what he is about to mistake for you.",
+					to: "wrong"
+				}]
+			},
+			still: {
+				art: page,
+				alt: "The reader, obedient, already a little less a child.",
+				lines: [{ text: "You do not move. The painting rewards you by letting a minute become a month." }, { text: "Your ribbon is retied by hands that are still yours. He will not have been there for it." }],
+				choices: [{
+					label: "Too late",
+					text: "Reach now.",
+					to: "never"
+				}]
+			},
+			wrong: {
+				art: victims,
+				alt: "A girl with grain on her hands, wearing almost Lila's face.",
+				lines: [{ text: "In the next frame a girl smiles at him. Her hands are full of grain. Yours are ink." }, {
+					who: "YOU",
+					text: "That is not me."
+				}],
+				reveal: {
+					kind: "mystery",
+					text: "He will follow the face that grows. From in here, you can see the mistake. He cannot."
+				},
+				choices: []
+			},
+			never: {
+				art: buried,
+				alt: "The girl trapped against the inside of the canvas.",
+				lines: [{ text: "He goes down the stair. The lamp takes your last look at his face with it." }, { text: "You will keep saying Papa. The frame will keep the word." }],
+				reveal: {
+					kind: "scare",
+					text: "This is the last time you see him looking for you. He does not know it was the last time."
+				},
+				choices: []
+			},
+			sealed: {
+				art: witch,
+				alt: "A finger at the lips of the woman who keeps the paintings.",
+				lines: [{ text: "You waited. The varnish decided for you." }, {
+					who: "THE WOMAN",
+					text: "Hush. He is already learning the wrong girl."
+				}],
+				reveal: {
+					kind: "scare",
+					text: "Thirty seconds. That is how long the paint gives you before it chooses the quiet ending."
+				},
+				choices: []
+			}
+		}
+	},
+	wrong: {
+		id: "wrong",
+		title: "The Wrong Years",
+		start: "count",
+		sealed: "sealed",
+		beats: {
+			count: {
+				art: victims,
+				alt: "Three children painted as if they were one childhood.",
+				lines: [{ text: "Elias counts the days he searched. The girl in the yard has grown more than those days allow." }, { text: "Her smile is practicing your daughter's mouth." }],
+				choices: [
+					{
+						label: "The hands",
+						text: "Look at what she is holding.",
+						to: "grain"
+					},
+					{
+						label: "The book",
+						text: "Look for the book that should be in her lap.",
+						to: "nobook"
+					},
+					{
+						label: "Believe her",
+						text: "Let him call the yard-girl Lila.",
+						to: "believed"
+					}
+				]
+			},
+			grain: {
+				art: victims,
+				alt: "Grain in a girl's fists.",
+				lines: [{ text: "Grain under the nails. Not ink. The reader never fed anything in her life." }, { text: "A hen watches the house. Its eye is a button from a coat." }],
+				reveal: {
+					kind: "clue",
+					text: "Two girls. The method only needs him to see one. The taller one is a witness, painted toward a daughter."
+				},
+				choices: []
+			},
+			nobook: {
+				art: page,
+				alt: "An open book that belongs to the reader, not the yard.",
+				lines: [{ text: "There is no book in the yard. The book is still in the first painting, turning a page by itself." }, { text: "In the margin, a name has been scratched out so the father will not go looking for a son." }],
+				reveal: {
+					kind: "mystery",
+					text: "The missing book is the proof. Whoever is growing in the yard was never the child who was reading."
+				},
+				choices: []
+			},
+			believed: {
+				art: father,
+				alt: "The father accepting the wrong painting.",
+				lines: [{ text: "He says Lila to the yard. The paint is grateful. Somewhere in the first frame, the real girl hears her name given away." }],
+				reveal: {
+					kind: "scare",
+					text: "Once he loves the wrong years, he will not come back to the chair. She felt the name leave."
+				},
+				choices: []
+			},
+			sealed: {
+				art: witch,
+				alt: "The witch, patient.",
+				lines: [{
+					who: "THE WOMAN",
+					text: "A father follows the face that grows. You didn't correct him. How kind of you."
+				}],
+				reveal: {
+					kind: "scare",
+					text: "Silence is a choice. The wrong girl just inherited the search."
+				},
+				choices: []
+			}
+		}
+	},
+	never: {
+		id: "never",
+		title: "Don't Look Away",
+		start: "hem",
+		sealed: "sealed",
+		beats: {
+			hem: {
+				art: trap,
+				alt: "A seam of red thread at the hem of a dress.",
+				lines: [{ text: "The Stitch has found her hem. Her fingers are more outline than flesh." }, {
+					who: "LILA",
+					text: "Papa. Don't look away this time."
+				}],
+				choices: [
+					{
+						label: "Don't",
+						text: "Keep your eyes on her.",
+						to: "eyes"
+					},
+					{
+						label: "A door",
+						text: "Try to paint a way out.",
+						to: "door"
+					},
+					{
+						label: "Step in",
+						text: "Go through the frame to her.",
+						to: "in"
+					}
+				]
+			},
+			eyes: {
+				art: buried,
+				alt: "Lila reaching from inside the thinning paint.",
+				lines: [{ text: "You do not look away. It is not enough. Looking keeps the page unfinished. It does not open the glass." }, {
+					who: "LILA",
+					text: "I can see you. You still can't see my hand."
+				}],
+				reveal: {
+					kind: "mystery",
+					text: "Sight is not rescue. She will see him for as long as he looks, and she will never be on his side of it."
+				},
+				choices: []
+			},
+			door: {
+				art: "/art/scene-brush.jpg",
+				alt: "A wet brush above a canvas.",
+				lines: [{ text: "The door you paint swings inward. Doors in this house open onto more painting." }, { text: "She puts her hand on it and the wood is pigment. She understands before you do." }],
+				reveal: {
+					kind: "clue",
+					text: "A painted door is not an exit. It is another room she can be lost in, with his brush as the author."
+				},
+				choices: []
+			},
+			in: {
+				art: father,
+				alt: "A man stepping toward a frame that will keep him.",
+				lines: [{ text: "You step through. The lamp goes out because it is inside the paint now." }, {
+					who: "LILA",
+					text: "No. Not you too. Then nobody is left out there to look."
+				}],
+				reveal: {
+					kind: "scare",
+					text: "If he joins her, she does see him again. She also loses the only person who was still real."
+				},
+				choices: []
+			},
+			sealed: {
+				art: trap,
+				alt: "The canvas sewn toward shut.",
+				lines: [{ text: "You looked away. The hem finishes itself. Her voice becomes a mark on the canvas, not a mouth." }],
+				reveal: {
+					kind: "scare",
+					text: "The last thing she asked was the thing he failed the day she was taken. The thirty seconds are gone."
+				},
+				choices: []
+			}
+		}
+	}
+};
+function DreadScene({ id, onClose }) {
+	const scene = DREAD[id];
+	const [beatId, setBeatId] = (0, import_react.useState)(scene.start);
+	const [left, setLeft] = (0, import_react.useState)(30);
+	(0, import_react.useEffect)(() => {
+		setBeatId(scene.start);
+		setLeft(30);
+	}, [scene.start, id]);
+	const beat = scene.beats[beatId] ?? scene.beats[scene.sealed];
+	const ended = beat.choices.length === 0;
+	(0, import_react.useEffect)(() => {
+		if (left <= 0 || ended) return;
+		const timer = window.setTimeout(() => setLeft((value) => value - 1), 1e3);
+		return () => window.clearTimeout(timer);
+	}, [left, ended]);
+	(0, import_react.useEffect)(() => {
+		if (left !== 0) return;
+		setBeatId((current) => {
+			const now = scene.beats[current];
+			if (now && now.choices.length === 0) return current;
+			return scene.sealed;
+		});
+	}, [left, scene]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-40 flex items-end justify-center bg-black/80 sm:items-center",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": scene.title,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "max-h-[92dvh] w-full overflow-y-auto bg-bg sm:max-w-lg sm:rounded-card",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "relative",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+					src: beat.art,
+					alt: beat.alt,
+					className: "aspect-video w-full object-cover"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "absolute inset-x-0 bottom-0 h-1 bg-line",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-full bg-gold",
+						style: { width: `${left / 30 * 100}%` }
+					})
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "px-5 py-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-baseline justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "font-display text-xs tracking-widest text-gold uppercase",
+							children: scene.title
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs tracking-widest text-muted uppercase",
+							children: ended ? "Held" : `${left}s`
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "mt-4 space-y-3 text-lg leading-snug",
+						children: beat.lines.map((line) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [line.who && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "mr-2 text-xs tracking-widest text-gold uppercase",
+							children: line.who
+						}), line.text] }, line.text))
+					}),
+					beat.reveal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mt-4 border-l border-gold/60 pl-3 text-sm text-gold",
+						children: beat.reveal.text
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-5 space-y-2",
+						children: [beat.choices.map((choice) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setBeatId(choice.to),
+							className: "flex w-full items-start gap-3 rounded-card border border-line px-3 py-3 text-left hover:border-gold",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs tracking-widest text-gold uppercase",
+								children: choice.label
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-sm text-muted",
+								children: choice.text
+							})]
+						}, choice.label)), ended && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onClose,
+							className: "h-12 w-full rounded-card bg-gold font-semibold text-bg",
+							children: "Return to the chapter"
+						})]
+					})
+				]
+			})]
+		})
+	});
+}
 var NOTES = [
 	293.66,
 	349.23,
@@ -298,13 +810,11 @@ function BookApp() {
 	const [resume, setResume] = (0, import_react.useState)(null);
 	const [contentsOpen, setContentsOpen] = (0, import_react.useState)(false);
 	const [musicOn, setMusicOn] = (0, import_react.useState)(false);
-	const [videoPlaying, setVideoPlaying] = (0, import_react.useState)(false);
-	const [motionOk, setMotionOk] = (0, import_react.useState)(true);
+	const [dread, setDread] = (0, import_react.useState)(null);
+	const [pay, setPay] = (0, import_react.useState)(false);
+	const access = useUnlocked();
 	const stopMusic = (0, import_react.useRef)(null);
 	const musicReady = (0, import_react.useRef)(false);
-	(0, import_react.useEffect)(() => {
-		setMotionOk(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-	}, []);
 	(0, import_react.useEffect)(() => {
 		const saved = Number(localStorage.getItem(STORAGE_KEY));
 		if (Number.isFinite(saved) && saved >= 0 && saved < chapters.length) setResume(saved);
@@ -323,50 +833,50 @@ function BookApp() {
 		localStorage.setItem(MUSIC_KEY, musicOn ? "1" : "0");
 		stopMusic.current?.();
 		stopMusic.current = null;
-		if (!musicOn || videoPlaying) return;
+		if (!musicOn) return;
 		stopMusic.current = startScore();
 		return () => {
 			stopMusic.current?.();
 			stopMusic.current = null;
 		};
-	}, [musicOn, videoPlaying]);
+	}, [musicOn]);
 	(0, import_react.useEffect)(() => {
 		if (index >= 0) {
 			localStorage.setItem(STORAGE_KEY, String(index));
 			setResume(index);
-			setVideoPlaying(false);
 			window.scrollTo({
 				top: 0,
 				behavior: "smooth"
 			});
 		}
 	}, [index]);
+	if (pay && index < 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Paywall, { onClose: () => setPay(false) });
 	if (index < 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cover, {
+		unlocked: access.on,
 		resume,
 		musicOn,
-		motionOk,
 		onToggleMusic: () => setMusicOn((on) => !on),
-		onBegin: () => setIndex(0),
-		onContinue: (n) => setIndex(n),
-		onOpen: (n) => setIndex(n)
+		onBegin: () => access.on ? setIndex(0) : setPay(true),
+		onContinue: (n) => access.on ? setIndex(n) : setPay(true),
+		onOpen: (n) => access.on ? setIndex(n) : setPay(true)
 	});
 	const chapter = chapters[index];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "min-h-dvh pb-28",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
 				className: "sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur-md",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "mx-auto flex max-w-2xl items-center gap-3 px-4 py-3",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => setIndex(-1),
-							className: "font-display text-lg tracking-wide text-gold",
-							children: "Unwritten"
+							className: "text-xs tracking-widest text-muted uppercase",
+							children: "Cover"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "min-w-0 flex-1 truncate text-sm text-muted",
+							className: "min-w-0 flex-1 truncate text-center text-xs tracking-widest text-gold uppercase",
 							children: [
 								chapter.number,
 								" · ",
@@ -375,9 +885,9 @@ function BookApp() {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
-							"aria-label": "Contents",
 							onClick: () => setContentsOpen(true),
-							className: "grid size-11 place-items-center rounded-full border border-line text-fg",
+							"aria-label": "Contents",
+							className: "text-gold",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(List, { className: "size-5" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MusicButton, {
@@ -385,13 +895,7 @@ function BookApp() {
 							onToggle: () => setMusicOn((on) => !on)
 						})
 					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "h-0.5 bg-line",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-full bg-gold transition-all duration-300",
-						style: { width: `${(index + 1) / chapters.length * 100}%` }
-					})
-				})]
+				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
 				className: "mx-auto max-w-2xl px-5 pt-8",
@@ -419,32 +923,28 @@ function BookApp() {
 							children: paragraph
 						}), chapter.scenes?.filter((scene) => scene.after === i).map((scene) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 							className: "my-8 overflow-hidden rounded-card border border-line",
-							children: [scene.video && motionOk ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
-								src: scene.video,
-								poster: scene.image,
-								controls: scene.spoken,
-								playsInline: true,
-								preload: "metadata",
-								autoPlay: !scene.spoken,
-								muted: !scene.spoken,
-								loop: !scene.spoken,
-								onPlay: () => scene.spoken && setVideoPlaying(true),
-								onPause: () => scene.spoken && setVideoPlaying(false),
-								onEnded: () => scene.spoken && setVideoPlaying(false),
-								className: scene.spoken ? "mx-auto block max-h-[70dvh] w-auto max-w-full bg-black" : "aspect-video w-full object-cover"
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 								src: scene.image,
 								alt: scene.alt,
 								className: "aspect-video w-full object-cover"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figcaption", {
-								className: "flex items-baseline gap-3 border-t border-line bg-raised px-4 py-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "font-display text-xs tracking-widest text-gold uppercase",
-									children: scene.spoken ? "Film" : "Scene"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-sm text-muted",
-									children: scene.title
-								})]
+								className: "border-t border-line bg-raised px-4 py-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "font-display text-xs tracking-widest text-gold uppercase",
+										children: scene.kind === "scare" ? "Scare" : scene.kind === "mystery" ? "Mystery" : "Clue"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "mt-1 text-sm leading-relaxed text-fg",
+										children: scene.clue
+									}),
+									scene.play && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setDread(scene.play ?? null),
+										className: "mt-3 inline-flex h-10 items-center rounded-card border border-gold px-3 text-xs tracking-widest text-gold uppercase",
+										children: "Enter · 30 seconds"
+									})
+								]
 							})]
 						}, scene.title))] }, paragraph.slice(0, 32)))
 					}),
@@ -483,22 +983,63 @@ function BookApp() {
 					]
 				})
 			}),
-			contentsOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Contents, {
-				current: index,
-				onClose: () => setContentsOpen(false),
-				onPick: (n) => {
-					setIndex(n);
-					setContentsOpen(false);
-				},
-				onRestart: () => {
-					setIndex(-1);
-					setContentsOpen(false);
-				}
+			contentsOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "fixed inset-0 z-30 bg-black/70",
+				onClick: () => setContentsOpen(false),
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
+					className: "ml-auto h-full w-full overflow-y-auto bg-surface p-6 sm:max-w-md",
+					onClick: (event) => event.stopPropagation(),
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "font-display text-3xl text-gold",
+								children: "Contents"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setContentsOpen(false),
+								className: "text-sm text-muted",
+								children: "Close"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
+							className: "mt-6",
+							children: chapters.map((item, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									setIndex(i);
+									setContentsOpen(false);
+								},
+								className: `flex w-full items-baseline gap-3 py-3 text-left ${i === index ? "text-gold" : "text-fg"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "w-8 font-display",
+									children: item.number
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "flex-1",
+									children: item.title
+								})]
+							}) }, item.id))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => {
+								setIndex(-1);
+								setContentsOpen(false);
+							},
+							className: "mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-card border border-line text-muted",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "size-4" }), "Return to the cover"]
+						})
+					]
+				})
+			}),
+			dread && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DreadScene, {
+				id: dread,
+				onClose: () => setDread(null)
 			})
 		]
 	});
 }
-function Cover({ resume, musicOn, motionOk, onToggleMusic, onBegin, onContinue, onOpen }) {
+function Cover({ unlocked, resume, musicOn, onToggleMusic, onBegin, onContinue, onOpen }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 		className: "mx-auto min-h-dvh max-w-2xl px-5 py-8",
 		children: [
@@ -523,18 +1064,13 @@ function Cover({ resume, musicOn, motionOk, onToggleMusic, onBegin, onContinue, 
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", {
 				className: "mt-6 overflow-hidden rounded-card border border-line",
-				children: [motionOk ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
-					src: "/videos/trailer.mp4",
-					poster: "/art/scene-hall.jpg",
-					autoPlay: true,
-					muted: true,
-					loop: true,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
+					src: "/videos/horror-trailer.mp4",
+					poster: "/art/poster-horror.jpg",
+					controls: true,
 					playsInline: true,
-					className: "aspect-video w-full object-cover"
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-					src: "/art/scene-hall.jpg",
-					alt: "A candlelit manor hall with gilt frames turned to the wall.",
-					className: "aspect-video w-full object-cover"
+					preload: "metadata",
+					className: "aspect-video w-full bg-black object-cover"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figcaption", {
 					className: "flex items-baseline gap-3 border-t border-line bg-raised px-4 py-3",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -542,7 +1078,7 @@ function Cover({ resume, musicOn, motionOk, onToggleMusic, onBegin, onContinue, 
 						children: "Trailer"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "text-sm text-muted",
-						children: "The hall"
+						children: "Will we bring her home?"
 					})]
 				})]
 			}),
@@ -557,26 +1093,51 @@ function Cover({ resume, musicOn, motionOk, onToggleMusic, onBegin, onContinue, 
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "mt-4 text-center leading-relaxed text-fg",
-				children: "A father follows his daughter into a manor of living paintings. A witch keeps what she loves by sealing it in varnish. The story does not branch. It only refuses, for as long as it can, to be finished."
+				children: "One night is free. She got out. He is still eating. The rest of the house is five dollars."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+				to: "/chapter",
+				className: "mt-6 inline-flex h-12 w-full items-center justify-center rounded-card bg-gold font-semibold text-bg",
+				children: "Play the free chapter"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+				to: "/full",
+				className: "mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-gold text-gold",
+				children: unlocked ? "The full game is open" : "Full game — $5.00"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mt-6 flex flex-col gap-3 sm:flex-row",
+				className: "mt-3 flex flex-col gap-3 sm:flex-row",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: onBegin,
-					className: "inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-card bg-gold font-semibold text-bg",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "size-4" }), "Begin at the first frame"]
-				}), resume !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					className: "inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-card border border-line text-fg",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "size-4" }), unlocked ? "Begin the novel" : "Novel — $5.00"]
+				}), resume !== null && unlocked && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => onContinue(resume),
-					className: "inline-flex h-12 flex-1 items-center justify-center rounded-card border border-gold text-gold",
+					className: "inline-flex h-12 flex-1 items-center justify-center rounded-card border border-line text-fg",
 					children: ["Continue · ", chapters[resume].title]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-				to: "/road",
-				className: "mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-gold text-gold",
-				children: "Play The False Road"
+				to: unlocked ? "/road" : "/full",
+				className: "mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-line text-fg",
+				children: unlocked ? "The false road" : "The false road — $5.00"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+				to: unlocked ? "/hooks" : "/full",
+				className: "mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-line text-fg",
+				children: unlocked ? "Five hooks" : "Five hooks — $5.00"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+				to: unlocked ? "/trap" : "/full",
+				className: "mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-line text-fg",
+				children: unlocked ? "The painting trap" : "The painting trap — $5.00"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+				to: unlocked ? "/scenes" : "/full",
+				className: "mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-line text-fg",
+				children: unlocked ? "Six scenes" : "Six scenes — $5.00"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 				className: "mt-10",
@@ -598,80 +1159,19 @@ function Cover({ resume, musicOn, motionOk, onToggleMusic, onBegin, onContinue, 
 						})]
 					}) }, chapter.id))
 				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-				src: "/art/landscape.jpg",
-				alt: "A moonlit road toward a distant castle, petals scattered in the foreground.",
-				className: "mt-8 w-full rounded-card border border-line object-cover"
 			})
 		]
 	});
 }
-function MusicButton({ on, onToggle, labeled = false }) {
+function MusicButton({ on, onToggle, labeled }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 		type: "button",
-		"aria-pressed": on,
-		"aria-label": on ? "Stop music" : "Play music",
 		onClick: onToggle,
-		className: `inline-flex h-11 items-center justify-center gap-2 rounded-full border px-3 ${on ? "border-gold text-gold" : "border-line text-fg"}`,
-		children: [on ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Music, { className: "size-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "size-4" }), labeled && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-			className: "text-sm",
-			children: on ? "Music on" : "Music"
-		})]
-	});
-}
-function Contents({ current, onClose, onPick, onRestart }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "fixed inset-0 z-30 flex items-end justify-center bg-bg/70 sm:items-center",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-			type: "button",
-			"aria-label": "Close contents",
-			className: "absolute inset-0",
-			onClick: onClose
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "relative max-h-dvh w-full max-w-md overflow-auto rounded-t-card border border-line bg-surface p-5 sm:rounded-card",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between gap-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "font-display text-3xl",
-						children: "Contents"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: onClose,
-						className: "h-11 px-3 text-muted",
-						children: "Close"
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
-					className: "mt-2",
-					children: chapters.map((chapter, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => onPick(i),
-						className: `flex w-full items-baseline gap-3 rounded-md px-2 py-3 text-left ${i === current ? "bg-raised text-gold" : "text-fg"}`,
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "w-8 font-display",
-								children: chapter.number
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "flex-1",
-								children: chapter.title
-							}),
-							chapter.scenes?.some((scene) => scene.spoken) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-display text-xs tracking-widest text-gold uppercase",
-								children: "Film"
-							})
-						]
-					}) }, chapter.id))
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onClick: onRestart,
-					className: "mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-card border border-line text-muted",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "size-4" }), "Return to the cover"]
-				})
-			]
+		"aria-pressed": on,
+		className: "inline-flex items-center gap-2 text-xs tracking-widest text-gold uppercase",
+		children: [on ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Music, { className: "size-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "size-4" }), labeled ? on ? "Sound on" : "Sound off" : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "sr-only",
+			children: on ? "Sound on" : "Sound off"
 		})]
 	});
 }

@@ -1,0 +1,1 @@
+import{n as e}from"./paywall-BMi-wzHm.js";var t=e;export{t as component};

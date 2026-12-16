@@ -3,7 +3,9 @@ import { Link } from "@tanstack/react-router";
 import { BookOpen, ChevronLeft, ChevronRight, List, Music, RotateCcw, VolumeX } from "lucide-react";
 import { book, chapters } from "@/lib/book";
 import { DreadScene } from "@/components/dread-scene";
+import { Paywall } from "@/components/paywall";
 import { startScore } from "@/components/score";
+import { useUnlocked } from "@/lib/access";
 
 const STORAGE_KEY = "unwritten-chapter";
 const MUSIC_KEY = "unwritten-music";
@@ -14,6 +16,8 @@ export function BookApp() {
   const [contentsOpen, setContentsOpen] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const [dread, setDread] = useState<string | null>(null);
+  const [pay, setPay] = useState(false);
+  const access = useUnlocked();
   const stopMusic = useRef<(() => void) | null>(null);
   const musicReady = useRef(false);
 
@@ -53,15 +57,20 @@ export function BookApp() {
     }
   }, [index]);
 
+  if (pay && index < 0) {
+    return <Paywall onClose={() => setPay(false)} />;
+  }
+
   if (index < 0) {
     return (
       <Cover
+        unlocked={access.on}
         resume={resume}
         musicOn={musicOn}
         onToggleMusic={() => setMusicOn((on) => !on)}
-        onBegin={() => setIndex(0)}
-        onContinue={(n) => setIndex(n)}
-        onOpen={(n) => setIndex(n)}
+        onBegin={() => (access.on ? setIndex(0) : setPay(true))}
+        onContinue={(n) => (access.on ? setIndex(n) : setPay(true))}
+        onOpen={(n) => (access.on ? setIndex(n) : setPay(true))}
       />
     );
   }
@@ -200,6 +209,7 @@ export function BookApp() {
 }
 
 function Cover({
+  unlocked,
   resume,
   musicOn,
   onToggleMusic,
@@ -207,6 +217,7 @@ function Cover({
   onContinue,
   onOpen,
 }: {
+  unlocked: boolean;
   resume: number | null;
   musicOn: boolean;
   onToggleMusic: () => void;
@@ -243,57 +254,62 @@ function Cover({
       />
       <p className="mt-6 text-center text-lg leading-relaxed text-muted">{book.epigraph}</p>
       <p className="mt-4 text-center leading-relaxed text-fg">
-        A girl is shut inside the paint. Her father is on the stairs with a lamp. He will look at the wrong face, and
-        she will see him leave.
+        One night is free. She got out. He is still eating. The rest of the house is five dollars.
       </p>
       <Link
         to="/chapter"
         className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-card bg-gold font-semibold text-bg"
       >
-        Play Chapter One
+        Play the free chapter
       </Link>
       <Link
-        to="/scenes"
+        to="/full"
         className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-gold text-gold"
       >
-        Play the six scenes
+        {unlocked ? "The full game is open" : "Full game — $5.00"}
       </Link>
       <div className="mt-3 flex flex-col gap-3 sm:flex-row">
         <button
           type="button"
           onClick={onBegin}
-          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-card border border-gold font-semibold text-gold"
+          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-card border border-line text-fg"
         >
           <BookOpen className="size-4" />
-          Begin at the first frame
+          {unlocked ? "Begin the novel" : "Novel — $5.00"}
         </button>
-        {resume !== null && (
+        {resume !== null && unlocked && (
           <button
             type="button"
             onClick={() => onContinue(resume)}
-            className="inline-flex h-12 flex-1 items-center justify-center rounded-card border border-gold text-gold"
+            className="inline-flex h-12 flex-1 items-center justify-center rounded-card border border-line text-fg"
           >
             Continue · {chapters[resume].title}
           </button>
         )}
       </div>
       <Link
-        to="/road"
-        className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-gold text-gold"
-      >
-        Play The False Road
-      </Link>
-      <Link
-        to="/hooks"
+        to={unlocked ? "/road" : "/full"}
         className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-line text-fg"
       >
-        Five hooks
+        {unlocked ? "The false road" : "The false road — $5.00"}
       </Link>
       <Link
-        to="/trap"
+        to={unlocked ? "/hooks" : "/full"}
         className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-line text-fg"
       >
-        Play The Painting Trap
+        {unlocked ? "Five hooks" : "Five hooks — $5.00"}
+      </Link>
+      <Link
+        to={unlocked ? "/trap" : "/full"}
+        className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-line text-fg"
+      >
+        {unlocked ? "The painting trap" : "The painting trap — $5.00"}
+      </Link>
+      <Link
+        to={unlocked ? "/scenes" : "/full"}
+        className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-line text-fg"
+      >
+        {unlocked ? "Six scenes" : "Six scenes — $5.00"}
       </Link>
       <section className="mt-10">
         <h2 className="font-display text-2xl text-fg">Contents</h2>

@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ChapterOne } from "@/components/chapter-one";
+import { NightChapter } from "@/components/night-chapter";
 
 export const Route = createFileRoute("/chapter")({
-  component: ChapterOne,
+  component: NightChapter,
   head: () => ({
     meta: [
-      { title: "Unwritten — Chapter One" },
+      { title: "Unwritten — The Night She Got Out" },
       {
         name: "description",
-        content: "One more page. Five scenes, a father’s puzzle, and three ways the chapter can end.",
+        content:
+          "A free gothic horror chapter. A witch who loved him first, a meal he does not remember, and a door that might open. The full game is $5.",
       },
     ],
   }),
